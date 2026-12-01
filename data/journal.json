@@ -1,5 +1,17 @@
 [
   {
+    "slug": "2026-12-01-tracing-mfree-m-5-200",
+    "date": "2026-12-01",
+    "title": "Tracing mfree(m, 5, 200)",
+    "tags": [
+      "CS"
+    ],
+    "body_text": "Giving back the 200 that malloc(m, 5) returned.\n\n```\nm[0]  {3,100}\nm[1]  {8,300}\nm[2]  {0, - }    terminator\nm[3]  {0, - }\n```\n\nCC:\nFind the spot. The loop only moves bp:\n\n```c\nfor (bp = mp; bp->m_addr<=a && bp->m_size!=0; bp++);\n```\n\nm[0]: 100 <= 200, go on. m[1]: 300 <= 200?\n\nshuiming:\nfalse, stop. bp-1 = m[0], bp = m[1]\n\nCC:\nDoes it touch the block below?\n\n```c\nif (bp>mp && (bp-1)->m_addr+(bp-1)->m_size == a)\n```\n\nshuiming:\ntrue, 103 ≠ 200, false, goes to else\n\nCC:\nDoes it touch the block above?\n\n```c\nif (a+size == bp->m_addr && bp->m_size)\n```\n\nshuiming:\n205 ≠ 300, false, goes to the insert loop\n\nCC:\nThe carry loop. a and size are your hands: put down what you hold, pick up what was there, move on.\n\n```c\ndo {\n    t = bp->m_addr;\n    bp->m_addr = a;\n    a = t;\n    t = bp->m_size;\n    bp->m_size = size;\n    bp++;\n} while (size = t);\n```\n\nFirst pass: m[1] gets {5,200}, holding {8,300}, the test sees 8, go again. Second pass?\n\nshuiming:\nm[2] gets {8,300}, holding {0}, stop\n\nCC:\nThe map is back to where it was before malloc(m, 5).\n\n```\nbefore            after\nm[0]  {3,100}     m[0]  {3,100}\nm[1]  {8,300}     m[1]  {5,200}\nm[2]  {0, - }     m[2]  {8,300}\nm[3]  {0, - }     m[3]  {0, - }\n```\n\nmalloc took it out and shifted down. mfree put it back and shifted up.",
+    "html": "<p>Giving back the 200 that malloc(m, 5) returned.</p>\n<pre><code>m[0]  {3,100}\nm[1]  {8,300}\nm[2]  {0, - }    terminator\nm[3]  {0, - }\n</code></pre>\n<p>CC:\nFind the spot. The loop only moves bp:</p>\n<pre><code class=\"language-c\">for (bp = mp; bp-&gt;m_addr&lt;=a &amp;&amp; bp-&gt;m_size!=0; bp++);\n</code></pre>\n<p>m[0]: 100 &lt;= 200, go on. m[1]: 300 &lt;= 200?</p>\n<p>shuiming:\nfalse, stop. bp-1 = m[0], bp = m[1]</p>\n<p>CC:\nDoes it touch the block below?</p>\n<pre><code class=\"language-c\">if (bp&gt;mp &amp;&amp; (bp-1)-&gt;m_addr+(bp-1)-&gt;m_size == a)\n</code></pre>\n<p>shuiming:\ntrue, 103 ≠ 200, false, goes to else</p>\n<p>CC:\nDoes it touch the block above?</p>\n<pre><code class=\"language-c\">if (a+size == bp-&gt;m_addr &amp;&amp; bp-&gt;m_size)\n</code></pre>\n<p>shuiming:\n205 ≠ 300, false, goes to the insert loop</p>\n<p>CC:\nThe carry loop. a and size are your hands: put down what you hold, pick up what was there, move on.</p>\n<pre><code class=\"language-c\">do {\n    t = bp-&gt;m_addr;\n    bp-&gt;m_addr = a;\n    a = t;\n    t = bp-&gt;m_size;\n    bp-&gt;m_size = size;\n    bp++;\n} while (size = t);\n</code></pre>\n<p>First pass: m[1] gets {5,200}, holding {8,300}, the test sees 8, go again. Second pass?</p>\n<p>shuiming:\nm[2] gets {8,300}, holding {0}, stop</p>\n<p>CC:\nThe map is back to where it was before malloc(m, 5).</p>\n<pre><code>before            after\nm[0]  {3,100}     m[0]  {3,100}\nm[1]  {8,300}     m[1]  {5,200}\nm[2]  {0, - }     m[2]  {8,300}\nm[3]  {0, - }     m[3]  {0, - }\n</code></pre>\n<p>malloc took it out and shifted down. mfree put it back and shifted up.</p>",
+    "bilingual": false,
+    "pairs": null
+  },
+  {
     "slug": "2026-12-01-tracing-malloc-m-5",
     "date": "2026-12-01",
     "title": "Tracing malloc(m, 5)",
