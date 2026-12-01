@@ -94,7 +94,7 @@ struct map *mp;
 	}
 }
 ```
-True master piece: visually appealing.
+True masterpiece: visually appealing.
 
 How it works:
 
