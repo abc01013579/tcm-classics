@@ -1,5 +1,17 @@
 [
   {
+    "slug": "2026-12-01-tracing-malloc-m-5",
+    "date": "2026-12-01",
+    "title": "Tracing malloc(m, 5)",
+    "tags": [
+      "CS"
+    ],
+    "body_text": "```\nm[0]  {3,100}\nm[1]  {5,200}\nm[2]  {8,300}\nm[3]  {0, - }    terminator\n```\n\nCC:\nbp starts at m[0]. Is 3 >= 5?\n\nshuiming:\nfalse, so bp++ moves to m[1]\n\nCC:\n5 >= 5 is true. Then:\n\n```c\na = bp->m_addr;\nbp->m_addr =+ size;\nif ((bp->m_size =- size) == 0)\n```\n\nWhat are a, m_addr, m_size?\n\nshuiming:\na = 200, m_addr = 205, m_size = 0, true\n\nCC:\nm[1] is now {0,205}, a second terminator that would hide m[2]. So the delete loop shifts everything down:\n\n```c\ndo {\n    bp++;\n    (bp-1)->m_addr = bp->m_addr;\n} while ((bp-1)->m_size = bp->m_size);\n```\n\nFirst pass: m[2] copied into m[1], the test sees 8, go again. Second pass?\n\nshuiming:\nbp → m[3], m[2] gets {0}, test 0, stop\n\nCC:\nreturn 200.\n\n```\nbefore            after\nm[0]  {3,100}     m[0]  {3,100}\nm[1]  {5,200}     m[1]  {8,300}\nm[2]  {8,300}     m[2]  {0, - }\nm[3]  {0, - }     m[3]  {0, - }\n```\n\nshuiming:\nthis makes better sense.",
+    "html": "<pre><code>m[0]  {3,100}\nm[1]  {5,200}\nm[2]  {8,300}\nm[3]  {0, - }    terminator\n</code></pre>\n<p>CC:\nbp starts at m[0]. Is 3 &gt;= 5?</p>\n<p>shuiming:\nfalse, so bp++ moves to m[1]</p>\n<p>CC:\n5 &gt;= 5 is true. Then:</p>\n<pre><code class=\"language-c\">a = bp-&gt;m_addr;\nbp-&gt;m_addr =+ size;\nif ((bp-&gt;m_size =- size) == 0)\n</code></pre>\n<p>What are a, m_addr, m_size?</p>\n<p>shuiming:\na = 200, m_addr = 205, m_size = 0, true</p>\n<p>CC:\nm[1] is now {0,205}, a second terminator that would hide m[2]. So the delete loop shifts everything down:</p>\n<pre><code class=\"language-c\">do {\n    bp++;\n    (bp-1)-&gt;m_addr = bp-&gt;m_addr;\n} while ((bp-1)-&gt;m_size = bp-&gt;m_size);\n</code></pre>\n<p>First pass: m[2] copied into m[1], the test sees 8, go again. Second pass?</p>\n<p>shuiming:\nbp → m[3], m[2] gets {0}, test 0, stop</p>\n<p>CC:\nreturn 200.</p>\n<pre><code>before            after\nm[0]  {3,100}     m[0]  {3,100}\nm[1]  {5,200}     m[1]  {8,300}\nm[2]  {8,300}     m[2]  {0, - }\nm[3]  {0, - }     m[3]  {0, - }\n</code></pre>\n<p>shuiming:\nthis makes better sense.</p>",
+    "bilingual": false,
+    "pairs": null
+  },
+  {
     "slug": "2026-11-30-ken-thompson-s-1975-kernel-allocator-on-v6",
     "date": "2026-11-30",
     "title": "Ken Thompson's 1975 kernel allocator on V6",
