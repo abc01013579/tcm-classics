@@ -80,7 +80,7 @@ struct map *mp;
 			}
 		}
 	} else {
-		if (a+size == bp->m_addr && size) {
+		if (a+size == bp->m_addr && bp->m_size) {
 			bp->m_addr =- size;
 			bp->m_size =+ size;
 		} else if (size) do {
@@ -95,3 +95,5 @@ struct map *mp;
 }
 ```
 True master piece: visually appealing.
+
+I like the word integrity.
