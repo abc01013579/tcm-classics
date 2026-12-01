@@ -96,4 +96,4 @@ struct map *mp;
 ```
 True master piece: visually appealing.
 
-I like the word integrity.
+On the whole you will find that the authors of UNIX, Ken Thompson and Dennis Ritchie, have created a program of great strength, integrity and effectiveness, which you should admire and seek to emulate. — John Lions
