@@ -96,4 +96,27 @@ struct map *mp;
 ```
 True master piece: visually appealing.
 
+How it works:
+
+A map is a list of free blocks, {size, addr}, sorted by address, ended by size 0.
+
+```
+{10,100} {5,200} {0}
+```
+
+malloc(map, n): first fit. Take n units from the front of the first block big enough. If the block empties, shift the rest down. Nothing fits, return 0.
+
+mfree(map, n, a): put the block back in address order. Touches the block below, grow it. Touches the block above too, swallow it. Touches nothing, insert it.
+
+One code, two maps: coremap in 64-byte units of memory, swapmap in 512-byte disk blocks.
+
+The live kernel, read from memory in SIMH:
+
+```
+coremap  {16,683} {16,820} {53,908} {2970,998} {0}
+swapmap  {858,4014} {0}
+```
+
+The gaps are the kernel and the running processes. The last block ends at unit 3968, 248 KB: all of the PDP-11/40's memory.
+
 On the whole you will find that the authors of UNIX, Ken Thompson and Dennis Ritchie, have created a program of great strength, integrity and effectiveness, which you should admire and seek to emulate. — John Lions
