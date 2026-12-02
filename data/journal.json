@@ -48,6 +48,18 @@
     "pairs": null
   },
   {
+    "slug": "2026-12-01-tracing-panic-out-of-swap-space",
+    "date": "2026-12-01",
+    "title": "Tracing panic(\"out of swap space\")",
+    "tags": [
+      "CS"
+    ],
+    "body_text": "The kernel's panic, ken/prf.c. Five lines, called when the kernel can't go on.\n\n```c\npanic(s)\nchar *s;\n{\n\tpanicstr = s;\n\tupdate();\n\tprintf(\"panic: %s\\n\", s);\n\tfor(;;)\n\t\tidle();\n}\n```\n\nA real one, from xswap in ken/text.c, which swaps a process out to disk:\n\n```c\na = malloc(swapmap, (rp->p_size+7)/8);\nif(a == NULL)\n\tpanic(\"out of swap space\");\n```\n\nCC:\nmalloc(swapmap, …) returned 0 while memory is full. Why panic?\n\nshuiming:\nno free swap blocks, nowhere to go, no caller to return to\n\nCC:\nFirst line: panicstr = s, a global. printf prints the same message right after. Why save it?\n\nshuiming:\nswitches at 0, examine panicstr in memory\n\nCC:\nNext, update(), the kernel's sync: super blocks, inodes, then bflush. Why first?\n\nshuiming:\ndelayed writes, save them first, file system corrupted\n\nCC:\nThen printf(\"panic: %s\\n\", s), the %s branch:\n\n```c\nif(c == 's') {\n\ts = *adx;\n\twhile(c = *s++)\n\t\tputchar(c);\n}\n```\n\nshuiming:\na pointer, stops at '\\0', panic: out of swap space\n\nCC:\nLast, for(;;) idle(). idle lowers the priority and runs wait, not halt. update started its disk writes without waiting for them. Why idle?\n\nshuiming:\nwrites lost, lets disk interrupts in, waits for writes to finish\n\nCC:\n\n```\npanicstr = s      the reason survives a silent console\nupdate()          memory saved to disk\nprintf            the operator is told\nfor(;;) idle()    update's writes get to finish\n```\n\nEach line limits the damage once the kernel has decided to stop.",
+    "html": "<p>The kernel's panic, ken/prf.c. Five lines, called when the kernel can't go on.</p>\n<pre><code class=\"language-c\">panic(s)\nchar *s;\n{\n    panicstr = s;\n    update();\n    printf(&quot;panic: %s\\n&quot;, s);\n    for(;;)\n        idle();\n}\n</code></pre>\n<p>A real one, from xswap in ken/text.c, which swaps a process out to disk:</p>\n<pre><code class=\"language-c\">a = malloc(swapmap, (rp-&gt;p_size+7)/8);\nif(a == NULL)\n    panic(&quot;out of swap space&quot;);\n</code></pre>\n<p>CC:\nmalloc(swapmap, …) returned 0 while memory is full. Why panic?</p>\n<p>shuiming:\nno free swap blocks, nowhere to go, no caller to return to</p>\n<p>CC:\nFirst line: panicstr = s, a global. printf prints the same message right after. Why save it?</p>\n<p>shuiming:\nswitches at 0, examine panicstr in memory</p>\n<p>CC:\nNext, update(), the kernel's sync: super blocks, inodes, then bflush. Why first?</p>\n<p>shuiming:\ndelayed writes, save them first, file system corrupted</p>\n<p>CC:\nThen printf(\"panic: %s\\n\", s), the %s branch:</p>\n<pre><code class=\"language-c\">if(c == 's') {\n    s = *adx;\n    while(c = *s++)\n        putchar(c);\n}\n</code></pre>\n<p>shuiming:\na pointer, stops at '\\0', panic: out of swap space</p>\n<p>CC:\nLast, for(;;) idle(). idle lowers the priority and runs wait, not halt. update started its disk writes without waiting for them. Why idle?</p>\n<p>shuiming:\nwrites lost, lets disk interrupts in, waits for writes to finish</p>\n<p>CC:</p>\n<pre><code>panicstr = s      the reason survives a silent console\nupdate()          memory saved to disk\nprintf            the operator is told\nfor(;;) idle()    update's writes get to finish\n</code></pre>\n<p>Each line limits the damage once the kernel has decided to stop.</p>",
+    "bilingual": false,
+    "pairs": null
+  },
+  {
     "slug": "2026-12-01-tracing-printf-mem-l-n-1035",
     "date": "2026-12-01",
     "title": "Tracing printf(\"mem = %l\\n\", 1035)",
