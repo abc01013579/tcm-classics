@@ -32,6 +32,11 @@
   box-sizing: border-box;
 }
 
+/* links: the site's accent color, visited or not (no browser blue/purple) */
+a {
+  color: var(--accent);
+}
+
 body {
   margin: 0;
   font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
