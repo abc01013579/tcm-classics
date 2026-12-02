@@ -84,3 +84,19 @@ mem = 1035
 ```
 
 printf reads only as many arguments as the format asks for. Nothing checks they match.
+
+shuiming:
+he uses %, \n, '0' in the code, matching the printf() args
+
+CC:
+The format string is a tiny language, and printf is its interpreter. Each constant in the code is a word of that language:
+
+```
+'%'               an argument goes here
+'d' 'l' 'o' 's'   what kind
+'\0'              stop
+'\n'              end the line (putchar adds '\r')
+'0'               digit value → digit character
+```
+
+Characters are numbers: '%' = 37, '\n' = 10, '\0' = 0, '0' to '9' = 48 to 57. So c != '%' compares numbers, and 5 + '0' = 53 = '5'.
