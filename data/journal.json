@@ -1,5 +1,17 @@
 [
   {
+    "slug": "2026-12-02-tracing-main-c",
+    "date": "2026-12-02",
+    "title": "Tracing main.c",
+    "tags": [
+      "CS"
+    ],
+    "body_text": "V6's ken/main.c, run once at boot. Traced with *ka6 = 640, USIZE = 16, and 1000 blocks of 64 bytes.\n\n```c\ni = *ka6 + USIZE;\nfor(;;) {\n\tUISA->r[0] = i;\n\tif(fuibyte(0) < 0)\n\t\tbreak;\n\tclearseg(i);\n\tmaxmem++;\n\tmfree(coremap, 1, i);\n\ti++;\n}\n```\n\nCC:\nWhy does i start at 656, not 0?\n\nshuiming:\nskip the kernel and u area\n\nCC:\nThe kernel doesn't know how much memory there is. Where does the probe stop, and what's maxmem?\n\nshuiming:\n1000, maxmem 344\n\nCC:\nmfree one block at a time, 656 to 999. What's coremap?\n\nshuiming:\n{344, 656}, one entry, merged\n\nCC:\nFinding the clock, same trick: fuiword(lks) == -1. Why not just *lks?\n\nshuiming:\nbus error trap, kernel panics; fuiword catches it, returns -1\n\nCC:\nThen process 0 is built by hand, and:\n\n```c\nif(newproc()) {\n\texpand(USIZE+1);\n\testabur(0, 1, 0, 0);\n\tcopyout(icode, 0, sizeof icode);\n\treturn;\n}\nsched();\n```\n\nOne if, two processes. Who goes where?\n\nshuiming:\n0 runs sched, 1 copies icode; return jumps to user address 0\n\nCC:\nicode's string starts with the word 0062457, little-endian. And br . at address 6?\n\nshuiming:\n/e; br . runs if exec fails\n\nCC:\n\n```\nprobe memory      coremap {344, 656}\nprobe clock       lks\nprocess 0         by hand\nnewproc           0 -> sched(), the swapper, forever\n                  1 -> exec(\"/etc/init\"), everyone's ancestor\n```\n\nmain is the only code in V6 that builds things directly. Everything after it is made from the two processes it creates.",
+    "html": "<p>V6's ken/main.c, run once at boot. Traced with *ka6 = 640, USIZE = 16, and 1000 blocks of 64 bytes.</p>\n<pre><code class=\"language-c\">i = *ka6 + USIZE;\nfor(;;) {\n    UISA-&gt;r[0] = i;\n    if(fuibyte(0) &lt; 0)\n        break;\n    clearseg(i);\n    maxmem++;\n    mfree(coremap, 1, i);\n    i++;\n}\n</code></pre>\n<p>CC:\nWhy does i start at 656, not 0?</p>\n<p>shuiming:\nskip the kernel and u area</p>\n<p>CC:\nThe kernel doesn't know how much memory there is. Where does the probe stop, and what's maxmem?</p>\n<p>shuiming:\n1000, maxmem 344</p>\n<p>CC:\nmfree one block at a time, 656 to 999. What's coremap?</p>\n<p>shuiming:\n{344, 656}, one entry, merged</p>\n<p>CC:\nFinding the clock, same trick: fuiword(lks) == -1. Why not just *lks?</p>\n<p>shuiming:\nbus error trap, kernel panics; fuiword catches it, returns -1</p>\n<p>CC:\nThen process 0 is built by hand, and:</p>\n<pre><code class=\"language-c\">if(newproc()) {\n    expand(USIZE+1);\n    estabur(0, 1, 0, 0);\n    copyout(icode, 0, sizeof icode);\n    return;\n}\nsched();\n</code></pre>\n<p>One if, two processes. Who goes where?</p>\n<p>shuiming:\n0 runs sched, 1 copies icode; return jumps to user address 0</p>\n<p>CC:\nicode's string starts with the word 0062457, little-endian. And br . at address 6?</p>\n<p>shuiming:\n/e; br . runs if exec fails</p>\n<p>CC:</p>\n<pre><code>probe memory      coremap {344, 656}\nprobe clock       lks\nprocess 0         by hand\nnewproc           0 -&gt; sched(), the swapper, forever\n                  1 -&gt; exec(&quot;/etc/init&quot;), everyone's ancestor\n</code></pre>\n<p>main is the only code in V6 that builds things directly. Everything after it is made from the two processes it creates.</p>",
+    "bilingual": false,
+    "pairs": null
+  },
+  {
     "slug": "2026-12-02-生我之門死我戶-看得破時忍不過",
     "date": "2026-12-02",
     "title": "生我之門死我戶，看得破時忍不過",
