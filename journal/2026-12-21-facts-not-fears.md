@@ -1,6 +1,7 @@
 ---
 title: Facts, Not Fears
 date: 2026-12-21
+tags: DCA
 ---
 
 shuiming: Watching Lutnick at the Senate hearing on AI chips, the underlying assumption is that China will use AI chips to kill Americans. That is baseless.
