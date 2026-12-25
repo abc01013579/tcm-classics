@@ -1,5 +1,17 @@
 [
   {
+    "slug": "2026-12-25-贵在持续执行",
+    "date": "2026-12-25",
+    "title": "贵在持续执行",
+    "tags": [
+      "DCA"
+    ],
+    "body_text": "每年能投多少，会变。真正重要的不是金额，是持续执行。\n\n定投价值投资，是我的根。计划只有一行：BRK.B、AMZN、TSM、Vanguard Target 2045。\n\n```c\nfor (;;) {\n    work();\n    buy();\n    rest();\n}\n```\n\n没有退出条件，也没有 break。新鲜事，留给 CS。\n\n巴菲特走了，他的精神活在我们心里。\n\n才刚刚开始，这正是它最美的地方。",
+    "html": "<p>每年能投多少，会变。真正重要的不是金额，是持续执行。</p>\n<p>定投价值投资，是我的根。计划只有一行：BRK.B、AMZN、TSM、Vanguard Target 2045。</p>\n<pre><code class=\"language-c\">for (;;) {\n    work();\n    buy();\n    rest();\n}\n</code></pre>\n<p>没有退出条件，也没有 break。新鲜事，留给 CS。</p>\n<p>巴菲特走了，他的精神活在我们心里。</p>\n<p>才刚刚开始，这正是它最美的地方。</p>",
+    "bilingual": false,
+    "pairs": null
+  },
+  {
     "slug": "2026-12-23-great-videos-on-ai-chips",
     "date": "2026-12-23",
     "title": "Great Videos on AI chips",
