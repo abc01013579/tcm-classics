@@ -1,5 +1,17 @@
 [
   {
+    "slug": "2026-12-25-learn-from-masters-future-of-programming",
+    "date": "2026-12-25",
+    "title": "Learn from Masters -  Future of Programming",
+    "tags": [
+      "CS"
+    ],
+    "body_text": "Boris Cherny is the creator & lead of Claude Code at Anthropic. Katelyn Lesse leads Claude platform engineering at Anthropic.\n\nhttps://www.youtube.com/watch?v=Ghu6Od2nCuA",
+    "html": "<p>Boris Cherny is the creator &amp; lead of Claude Code at Anthropic. Katelyn Lesse leads Claude platform engineering at Anthropic.</p>\n<div class=\"video-embed\"><iframe src=\"https://www.youtube.com/embed/Ghu6Od2nCuA\" title=\"YouTube video\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen loading=\"lazy\"></iframe></div>",
+    "bilingual": false,
+    "pairs": null
+  },
+  {
     "slug": "2026-12-25-the-bitter-lesson",
     "date": "2026-12-25",
     "title": "The Bitter Lesson",
