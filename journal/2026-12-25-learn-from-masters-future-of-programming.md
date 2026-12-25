@@ -1,5 +1,5 @@
 ---
-title: Learn from Masters -  Future of Programming
+title: Learn from Creators -  Future of Programming
 date: 2026-12-25
 tags: CS
 ---
